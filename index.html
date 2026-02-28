@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasett Coffee — Sumqayıt Sahilkənarı Specialty Qəhvə</title>
+<meta name="description" content="Sumqayıt Bulvar street 67a. Specialty qəhvə, şirniyyat, kokteyllər. 07:00–00:00. ★ 5.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #080604;
+  --bg-secondary: #0F0D0A;
+  --bg-card: #161310;
+  --bg-card-hover: #1E1A15;
+  --accent-gold: #C9974A;
+  --accent-gold-light: #E8B86D;
+  --accent-gold-dark: #9B6E2E;
+  --accent-cream: #F5EDD8;
+  --text-primary: #F5EDD8;
+  --text-secondary: #B8A898;
+  --text-muted: #6B5F54;
+  --border-subtle: rgba(201,151,74,0.12);
+  --border-gold: rgba(201,151,74,0.4);
+  --glow-gold: 0 0 40px rgba(201,151,74,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9997;opacity:.4;
+}
+/* CURSOR */
+#cur-dot{width:5px;height:5px;background:var(--accent-gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;}
+#cur-ring{width:28px;height:28px;border:1px solid rgba(201,151,74,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .18s ease;}
+body.hovering #cur-ring{transform:translate(-50%,-50%) scale(2.2);background:rgba(201,151,74,.06);border-color:var(--accent-gold);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg-primary);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s;}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:52px;color:var(--accent-cream);letter-spacing:10px;}
+.loader-bar-wrap{width:160px;height:1px;background:rgba(201,151,74,.15);margin-top:28px;overflow:hidden;}
+.loader-bar{height:100%;background:var(--accent-gold);width:0;animation:loadprog 1.6s cubic-bezier(.4,0,.2,1) forwards;}
+@keyframes loadprog{to{width:100%;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:72px;transition:all .4s ease;}
+nav.scrolled{background:rgba(8,6,4,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--border-subtle);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-img{height:40px;width:auto;object-fit:contain;filter:brightness(1.1);}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--accent-gold);letter-spacing:4px;background:linear-gradient(90deg,var(--accent-gold-dark),var(--accent-gold-light),var(--accent-gold-dark));background-size:200%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite;}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-secondary);font-size:12px;font-weight:400;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent-gold);transition:width .3s ease;}
+.nav-links a:hover{color:var(--accent-cream);}
+.nav-links a:hover::after{width:100%;}
+.status-badge{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#4CAF50;animation:pulse-green 2s infinite;}
+.status-dot.closed{background:#E53935;animation:none;}
+@keyframes pulse-green{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,.4);}50%{box-shadow:0 0 0 6px rgba(76,175,80,0);}}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:1px;background:var(--accent-cream);transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;inset:0;top:72px;background:rgba(8,6,4,.97);backdrop-filter:blur(20px);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:40px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:28px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-primary);text-decoration:none;letter-spacing:3px;transition:color .3s;}
+.mobile-menu a:hover{color:var(--accent-gold);}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:var(--bg-primary);}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(201,151,74,.18) 0%,transparent 70%);top:-10%;left:-15%;animation:floatorb1 12s ease-in-out infinite;}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(201,151,74,.12) 0%,transparent 70%);bottom:0;right:-10%;animation:floatorb2 15s ease-in-out infinite;}
+.orb-3{width:400px;height:400px;background:radial-gradient(circle,rgba(139,69,19,.15) 0%,transparent 70%);top:40%;left:35%;animation:floatorb3 10s ease-in-out infinite;}
+@keyframes floatorb1{0%,100%{transform:translate(0,0);}50%{transform:translate(40px,-30px);}}
+@keyframes floatorb2{0%,100%{transform:translate(0,0);}50%{transform:translate(-30px,25px);}}
+@keyframes floatorb3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,-15px) scale(1.15);}}
+.hero-content{position:relative;z-index:2;max-width:1200px;width:90%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;padding:120px 0 80px;}
+.hero-left{display:flex;flex-direction:column;gap:28px;}
+.hero-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--accent-gold);opacity:0;animation:fadeInUp .8s .3s ease forwards;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(52px,7vw,96px);line-height:1.02;color:var(--accent-cream);opacity:0;animation:fadeInUp .8s .5s ease forwards;}
+.hero-title span{color:var(--accent-gold);}
+.hero-sub{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);opacity:0;animation:fadeInUp .8s .7s ease forwards;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeInUp .8s .9s ease forwards;}
+.btn-primary{padding:14px 32px;background:var(--accent-gold);color:var(--bg-primary);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .3s cubic-bezier(.34,1.56,.64,1);border:1px solid var(--accent-gold);}
+.btn-primary:hover{background:var(--accent-gold-light);transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,151,74,.35);}
+.btn-outline{padding:14px 32px;background:transparent;color:var(--accent-cream);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:400;text-decoration:none;border:1px solid rgba(201,151,74,.5);transition:all .3s ease;}
+.btn-outline:hover{border-color:var(--accent-gold);color:var(--accent-gold);transform:translateY(-2px);}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;opacity:0;animation:fadeInUp .8s 1.1s ease forwards;}
+.hero-meta-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted);letter-spacing:1px;}
+.hero-meta-item .meta-icon{color:var(--accent-gold);opacity:.9;flex-shrink:0;}
+.hero-meta-item .meta-icon-star{fill:var(--accent-gold);stroke:var(--accent-gold);opacity:.95;}
+.hero-right{position:relative;opacity:0;animation:fadeInUp .8s .6s ease forwards;}
+.hero-img-frame{position:relative;background:linear-gradient(135deg,rgba(201,151,74,.15),rgba(139,69,19,.1));aspect-ratio:4/5;clip-path:polygon(8% 0,100% 0,100% 92%,92% 100%,0 100%,0 8%);border:1px solid var(--border-gold);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hero-img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.corner-deco{position:absolute;width:22px;height:22px;border-color:var(--accent-gold);border-style:solid;}
+.corner-deco.tl{top:2px;left:2px;border-width:2px 0 0 2px;}
+.corner-deco.tr{top:2px;right:2px;border-width:2px 2px 0 0;}
+.corner-deco.bl{bottom:2px;left:2px;border-width:0 0 2px 2px;}
+.corner-deco.br{bottom:2px;right:2px;border-width:0 2px 2px 0;}
+.rating-badge{position:absolute;bottom:24px;right:-20px;background:var(--bg-card);border:1px solid var(--border-gold);padding:14px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.rating-badge .stars{color:var(--accent-gold);font-size:12px;letter-spacing:2px;}
+.rating-badge .score{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--accent-cream);}
+.rating-badge .label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);}
+.scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeInUp .8s 1.4s ease forwards;}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--accent-gold),transparent);animation:scrollpulse 2s ease-in-out infinite;}
+@keyframes scrollpulse{0%,100%{opacity:.3;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.2);}}
+.scroll-text{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION COMMON */
+.section{padding:100px 6%;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-sep{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--border-gold),transparent);margin:0;}
+.section-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--accent-gold);margin-bottom:16px;}
+.section-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(36px,5vw,64px);line-height:1.1;color:var(--accent-cream);}
+
+/* ABOUT */
+#about{background:var(--bg-secondary);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-number{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:160px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,151,74,.2);position:absolute;top:-40px;left:-20px;z-index:0;pointer-events:none;}
+.about-text-wrap{position:relative;z-index:1;}
+.about-text{font-size:15px;line-height:1.9;color:var(--text-secondary);margin-top:20px;margin-bottom:40px;}
+.stats-row{display:flex;gap:40px;flex-wrap:wrap;}
+.stat-item{display:flex;flex-direction:column;gap:6px;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--accent-gold);line-height:1;}
+.stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);}
+.about-visual{position:relative;}
+.about-img-frame{aspect-ratio:3/4;background:linear-gradient(135deg,#1a1208,#2a1a08,#1a1208);clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%);border:1px solid var(--border-gold);position:relative;overflow:hidden;}
+.about-img{width:100%;height:100%;object-fit:cover;object-position:center;}
+
+/* MENU */
+#menu{background:var(--bg-primary);}
+.menu-search-wrap{position:relative;max-width:360px;margin:32px 0;}
+.menu-search{width:100%;padding:12px 16px 12px 44px;background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--text-primary);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .3s;}
+.menu-search:focus{border-color:var(--border-gold);}
+.menu-search::placeholder{color:var(--text-muted);}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);}
+.tabs-wrap{position:relative;margin-bottom:40px;}
+.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border-subtle);}
+.tabs::-webkit-scrollbar{display:none;}
+.tab-btn{padding:14px 22px;background:none;border:none;color:var(--text-muted);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;white-space:nowrap;position:relative;transition:color .3s;flex-shrink:0;}
+.tab-btn::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent-gold);transform:scaleX(0);transition:transform .3s ease;}
+.tab-btn.active{color:var(--accent-cream);}
+.tab-btn.active::after{transform:scaleX(1);}
+.tab-btn:hover{color:var(--accent-cream);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;}
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border-subtle);position:relative;overflow:hidden;transition:all .3s;}
+.menu-item::before{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(201,151,74,.04),transparent);transition:left .5s ease;}
+.menu-item:hover::before{left:100%;}
+.menu-item:hover{background:rgba(201,151,74,.03);}
+.item-name{font-size:13px;color:var(--text-secondary);transition:color .3s;display:flex;align-items:center;gap:8px;}
+.menu-item:hover .item-name{color:var(--accent-cream);}
+.item-badge{font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border:1px solid;line-height:1.4;}
+.badge-popular{color:var(--accent-gold);border-color:rgba(201,151,74,.3);}
+.badge-sig{color:#a78bfa;border-color:rgba(167,139,250,.3);}
+.item-price{font-size:13px;color:var(--accent-gold);font-weight:400;white-space:nowrap;transition:all .3s;}
+.menu-item:hover .item-price{color:var(--accent-gold-light);transform:scale(1.05);}
+
+/* FEATURES */
+#features{background:var(--bg-secondary);}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;}
+.feature-card{background:var(--bg-card);border:1px solid var(--border-subtle);padding:40px 28px;transition:all .4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.feature-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,151,74,.06),transparent);opacity:0;transition:opacity .4s;}
+.feature-card:hover{border-color:var(--border-gold);transform:translateY(-6px);box-shadow:var(--glow-gold);}
+.feature-card:hover::before{opacity:1;}
+.feature-icon{width:52px;height:52px;margin-bottom:24px;color:var(--accent-gold);}
+.feature-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--accent-cream);margin-bottom:12px;}
+.feature-desc{font-size:13px;line-height:1.8;color:var(--text-muted);}
+
+/* REVIEWS */
+#reviews{background:var(--bg-primary);position:relative;overflow:hidden;}
+#reviews::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(201,151,74,.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;}
+.reviews-carousel{position:relative;margin-top:56px;overflow:hidden;}
+.reviews-track{display:flex;gap:24px;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.review-card{flex:0 0 calc(33.333% - 16px);background:var(--bg-card);border:1px solid var(--border-subtle);padding:36px 32px;position:relative;}
+.review-card::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:80px;color:rgba(201,151,74,.15);position:absolute;top:16px;left:28px;line-height:1;}
+.review-stars{display:flex;gap:4px;margin-bottom:20px;}
+.review-stars svg{width:14px;height:14px;fill:var(--accent-gold);}
+.review-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;line-height:1.7;color:var(--text-secondary);margin-bottom:24px;position:relative;z-index:1;}
+.review-author{display:flex;align-items:center;justify-content:space-between;}
+.review-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-cream);}
+.review-source{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);padding:3px 8px;border:1px solid var(--border-subtle);}
+.carousel-nav{display:flex;justify-content:center;gap:8px;margin-top:40px;}
+.carousel-dot{width:24px;height:2px;background:var(--border-subtle);cursor:pointer;transition:all .3s;}
+.carousel-dot.active{background:var(--accent-gold);width:40px;}
+
+/* GALLERY */
+#gallery{background:var(--bg-secondary);}
+.gallery-grid{columns:3;column-gap:12px;margin-top:48px;}
+.gallery-item{break-inside:avoid;margin-bottom:12px;overflow:hidden;position:relative;}
+.gallery-placeholder{width:100%;background:linear-gradient(135deg,#1a1208,#2d1f0a);display:block;position:relative;overflow:hidden;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.gallery-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.gallery-item:hover .gallery-placeholder{transform:scale(1.04);}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,4,.85) 0%,transparent 60%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:20px;}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--accent-cream);}
+.gal-svg{opacity:.3;}
+
+/* FIND US */
+#findus{background:var(--bg-primary);}
+.findus-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;margin-top:56px;}
+.contact-items{display:flex;flex-direction:column;gap:28px;margin-top:32px;}
+.contact-item{display:flex;align-items:flex-start;gap:16px;}
+.contact-icon{width:40px;height:40px;border:1px solid var(--border-gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent-gold);}
+.contact-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.contact-value{font-size:15px;color:var(--text-primary);}
+.contact-value a{color:var(--text-primary);text-decoration:none;transition:color .3s;}
+.contact-value a:hover{color:var(--accent-gold);}
+.map-wrap{border:1px solid var(--border-gold);overflow:hidden;position:relative;}
+.map-wrap iframe{width:100%;height:400px;border:none;display:block;filter:grayscale(40%) contrast(1.05);}
+.directions-btn{display:flex;align-items:center;gap:10px;margin-top:16px;padding:14px 28px;background:transparent;border:1px solid var(--accent-gold);color:var(--accent-gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;width:fit-content;}
+.directions-btn:hover{background:var(--accent-gold);color:var(--bg-primary);}
+
+/* FOOTER */
+footer{padding:60px 6% 40px;background:var(--bg-secondary);border-top:1px solid var(--border-subtle);}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+.footer-brand .logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;color:var(--accent-gold);letter-spacing:4px;display:block;margin-bottom:12px;background:linear-gradient(90deg,var(--accent-gold-dark),var(--accent-gold-light),var(--accent-gold-dark));background-size:200%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite;}
+.footer-tagline{font-size:13px;color:var(--text-muted);line-height:1.7;}
+.footer-socials{display:flex;gap:12px;margin-top:24px;}
+.social-link{width:38px;height:38px;border:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;transition:all .3s;}
+.social-link:hover{border-color:var(--accent-gold);color:var(--accent-gold);}
+.footer-links-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent-gold);margin-bottom:20px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-links a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color .3s;letter-spacing:1px;}
+.footer-links a:hover{color:var(--accent-cream);}
+.footer-bottom{border-top:1px solid var(--border-subtle);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-copy{font-size:12px;color:var(--text-muted);letter-spacing:1px;}
+
+/* FAB */
+.fab{position:fixed;bottom:32px;right:32px;z-index:900;}
+.fab-main{width:54px;height:54px;background:var(--accent-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bg-primary);cursor:pointer;box-shadow:0 8px 28px rgba(201,151,74,.4);transition:all .3s cubic-bezier(.34,1.56,.64,1);border:none;}
+.fab-main:hover{transform:scale(1.12) rotate(15deg);box-shadow:0 12px 40px rgba(201,151,74,.6);}
+.fab-items{position:absolute;bottom:66px;right:0;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;visibility:hidden;transition:all .3s;}
+.fab:hover .fab-items{opacity:1;visibility:visible;}
+.fab-item{display:flex;align-items:center;gap:10px;text-decoration:none;padding:8px 14px;background:var(--bg-card);border:1px solid var(--border-gold);color:var(--accent-cream);font-size:12px;letter-spacing:1px;white-space:nowrap;transition:all .3s;}
+.fab-item:hover{background:var(--accent-gold);color:var(--bg-primary);}
+.fab-item svg{width:16px;height:16px;flex-shrink:0;}
+
+/* SPECIAL POPUP */
+.popup-overlay{position:fixed;inset:0;background:rgba(8,6,4,.85);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s;backdrop-filter:blur(6px);}
+.popup-overlay.show{opacity:1;visibility:visible;}
+.popup{background:var(--bg-card);border:1px solid var(--border-gold);padding:48px;max-width:440px;width:90%;position:relative;text-align:center;}
+.popup-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-muted);cursor:pointer;transition:color .3s;font-size:18px;line-height:1;}
+.popup-close:hover{color:var(--accent-cream);}
+.popup-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent-gold);margin-bottom:16px;}
+.popup-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:36px;color:var(--accent-cream);margin-bottom:8px;}
+.popup-price{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--accent-gold);margin:8px 0 16px;}
+.popup-desc{font-size:14px;color:var(--text-muted);line-height:1.7;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .hero-content{grid-template-columns:1fr;gap:40px;text-align:center;padding:100px 0 60px;}
+  .hero-right{display:none;}
+  .hero-btns,.hero-meta{justify-content:center;}
+  .about-grid,.findus-grid{grid-template-columns:1fr;}
+  .about-number{font-size:100px;}
+  .features-grid{grid-template-columns:1fr;}
+  .reviews-track .review-card{flex:0 0 calc(100% - 0px);}
+  .menu-grid{grid-template-columns:1fr;}
+  .gallery-grid{columns:2;}
+  .footer-top{grid-template-columns:1fr;gap:32px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .nav-links,.status-badge{display:none;}
+  .hamburger{display:flex;}
+  body{cursor:auto;}
+  #cur-dot,#cur-ring{display:none;}
+  .nav-logo-img{height:36px;}
+}
+@media(max-width:480px){
+  .section{padding:70px 5%;}
+  .gallery-grid{columns:1;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">JASETT</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <div class="popup-eyebrow">Today's Special</div>
+    <div class="popup-title">Barbiscus V60</div>
+    <div class="popup-price">₼9.90</div>
+    <div class="popup-desc">Günlük məhdud brew — hibiskus ilə zənginləşdirilmiş pour-over. Meyvəli, incə, unutulmaz.</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="images/loqo.png" alt="Jasett Coffee" class="nav-logo-img" />
+    <span class="nav-logo-text">JASETT</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#findus">Contact</a></li>
+  </ul>
+  <div class="status-badge" id="statusBadge">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusText"></span>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="toggleMenu()">Home</a>
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#findus" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">· Sumqayıt · Azerbaijan ·</div>
+      <h1 class="hero-title">Feel the<br><span>Comfort</span><br>in Every Cup</h1>
+      <p class="hero-sub">Seaside Specialty Coffee &amp; Dessert Bar</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#findus" class="btn-outline">Find Us</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg class="meta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Est. 2023
+        </div>
+        <div class="hero-meta-item">
+          <svg class="meta-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Open Till Midnight
+        </div>
+        <div class="hero-meta-item">
+          <svg class="meta-icon meta-icon-star" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          5.0 Rating
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-frame">
+        <div class="corner-deco tl"></div>
+        <div class="corner-deco tr"></div>
+        <div class="corner-deco bl"></div>
+        <div class="corner-deco br"></div>
+        <img src="images/general.png" alt="Jasett Coffee — Specialty qəhvə" class="hero-img" />
+        <div class="rating-badge">
+          <div class="stars">★★★★★</div>
+          <div class="score">5.0</div>
+          <div class="label">Google Reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div style="position:relative;">
+        <div class="about-number">2023</div>
+        <div class="about-text-wrap reveal">
+          <div class="section-eyebrow">Our Story</div>
+          <h2 class="section-title">Sahilin<br>Sehirli<br>Yuvasında</h2>
+          <p class="about-text">Sumqayıtın ürəyindən, Bulvar street 67a ünvanından, hər stəkanda keyfiyyət və istilik sunuruq. Specialty qəhvə, əl ilə hazırlanmış şirniyyatlar və sahilkənarı atmosfer — Jasett Coffee sizin üçün xüsusi bir məkan yaratdı.</p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-num" data-target="5">0</div>
+              <div class="stat-label">★ Rating</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="17">0</div>
+              <div class="stat-label">Saat Açıq</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" data-target="120">0</div>
+              <div class="stat-label">Menü Items</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-img-frame">
+          <img src="images/interyer.png" alt="Jasett Coffee interyer" class="about-img" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Our Selection</div>
+      <h2 class="section-title">Menümüz</h2>
+    </div>
+    <div class="menu-search-wrap reveal">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" class="menu-search" id="menuSearch" placeholder="Məhsul axtar...">
+    </div>
+    <div class="tabs-wrap reveal">
+      <div class="tabs" id="tabsContainer">
+        <button class="tab-btn active" onclick="switchTab('hot')">Hot Coffee</button>
+        <button class="tab-btn" onclick="switchTab('alt')">Alternative</button>
+        <button class="tab-btn" onclick="switchTab('iced')">Iced Coffee</button>
+        <button class="tab-btn" onclick="switchTab('tea')">Tea</button>
+        <button class="tab-btn" onclick="switchTab('dessert-coffee')">Dessert Coffee</button>
+        <button class="tab-btn" onclick="switchTab('cocktails')">Cocktails</button>
+        <button class="tab-btn" onclick="switchTab('mocktail')">Mocktail</button>
+        <button class="tab-btn" onclick="switchTab('milkshake')">Milkshake</button>
+        <button class="tab-btn" onclick="switchTab('smoothie')">Smoothie</button>
+        <button class="tab-btn" onclick="switchTab('icetea')">Ice Tea</button>
+        <button class="tab-btn" onclick="switchTab('fresh')">Fresh</button>
+        <button class="tab-btn" onclick="switchTab('dessert')">Dessert</button>
+        <button class="tab-btn" onclick="switchTab('icecream')">Ice Cream</button>
+        <button class="tab-btn" onclick="switchTab('sandwich')">Food</button>
+        <button class="tab-btn" onclick="switchTab('soft')">Soft Drinks</button>
+        <button class="tab-btn" onclick="switchTab('alcohol')">Alcohol</button>
+      </div>
+    </div>
+
+    <div id="tab-hot" class="tab-content active">
+      <div class="menu-grid" id="items-hot"></div>
+    </div>
+    <div id="tab-alt" class="tab-content"><div class="menu-grid" id="items-alt"></div></div>
+    <div id="tab-iced" class="tab-content"><div class="menu-grid" id="items-iced"></div></div>
+    <div id="tab-tea" class="tab-content"><div class="menu-grid" id="items-tea"></div></div>
+    <div id="tab-dessert-coffee" class="tab-content"><div class="menu-grid" id="items-dessert-coffee"></div></div>
+    <div id="tab-cocktails" class="tab-content"><div class="menu-grid" id="items-cocktails"></div></div>
+    <div id="tab-mocktail" class="tab-content"><div class="menu-grid" id="items-mocktail"></div></div>
+    <div id="tab-milkshake" class="tab-content"><div class="menu-grid" id="items-milkshake"></div></div>
+    <div id="tab-smoothie" class="tab-content"><div class="menu-grid" id="items-smoothie"></div></div>
+    <div id="tab-icetea" class="tab-content"><div class="menu-grid" id="items-icetea"></div></div>
+    <div id="tab-fresh" class="tab-content"><div class="menu-grid" id="items-fresh"></div></div>
+    <div id="tab-dessert" class="tab-content"><div class="menu-grid" id="items-dessert"></div></div>
+    <div id="tab-icecream" class="tab-content"><div class="menu-grid" id="items-icecream"></div></div>
+    <div id="tab-sandwich" class="tab-content"><div class="menu-grid" id="items-sandwich"></div></div>
+    <div id="tab-soft" class="tab-content"><div class="menu-grid" id="items-soft"></div></div>
+    <div id="tab-alcohol" class="tab-content"><div class="menu-grid" id="items-alcohol"></div></div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Why Jasett</div>
+      <h2 class="section-title">Bizim<br>Xüsusiyyətlər</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal stagger-child">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 010 8h-1"/>
+          <path d="M2 8h16v9a2 2 0 01-2 2H4a2 2 0 01-2-2V8z"/>
+          <line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+        </svg>
+        <div class="feature-title">Specialty Coffee</div>
+        <div class="feature-desc">V60, Chemex, Aeropress, Turkish — dünya standartlarında hazırlanmış alternativ qəhvə metodları.</div>
+      </div>
+      <div class="feature-card reveal stagger-child">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3L20 21H4L12 3z"/><path d="M12 12l4 9H8l4-9z"/>
+        </svg>
+        <div class="feature-title">Fresh Desserts</div>
+        <div class="feature-desc">San Sebastian, Cheesecake, Brownie, Waffle — hər gün təzə hazırlanan fransız şirniyyatlar.</div>
+      </div>
+      <div class="feature-card reveal stagger-child">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v6"/><path d="M7 8h10l-1 14H8L7 8z"/><path d="M5 8c0-2 2-4 7-4s7 2 7 4"/>
+        </svg>
+        <div class="feature-title">Cocktails & Mocktails</div>
+        <div class="feature-desc">Alkoqollu və alkoqolsuz kokteyllər, signature içkilər, espresso martini və daha çox.</div>
+      </div>
+      <div class="feature-card reveal stagger-child">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div class="feature-title">Seaside Location</div>
+        <div class="feature-desc">Bulvar street 67a — sahilin ətrafında, pulsuz parkinq, hər gün 07:00–00:00 açıq.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow">Guest Stories</div>
+      <h2 class="section-title">Qonaqlarımız<br>Nə Deyir</h2>
+    </div>
+    <div class="reviews-carousel reveal">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="review-card">
+          <div class="review-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+          </div>
+          <div class="review-text">"Feel the comfort in every cup — bu cümlə sadəcə bir slogan deyil, bu yerin ruhudur. Hər dəfə gələndə sanki evə qayıdıram."</div>
+          <div class="review-author">
+            <div class="review-name">Nigar M.</div>
+            <div class="review-source">Google</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+          </div>
+          <div class="review-text">"Iced Matcha burada absurd şəkildə dadlıdır. San Sebastian da. Əslində hər şey mükəmməldir. Jasett Coffee Sumqayıtın ən yaxşı kafesidir."</div>
+          <div class="review-author">
+            <div class="review-name">Elnur T.</div>
+            <div class="review-source">TripAdvisor</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+          </div>
+          <div class="review-text">"Espresso Martini burada Bakıda içdiklərimin ən yaxşısıdır. Atmosfer gecə daha da gözəlləşir. Bulvarda bu yer mütləq ziyarət edilməlidir."</div>
+          <div class="review-author">
+            <div class="review-name">Aynur K.</div>
+            <div class="review-source">Google</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10 4.4 12l.7-4L2.2 5.2l4-.6z"/></svg>
+          </div>
+          <div class="review-text">"V60 üçün buraya gəldim, amma Jasett Flow məni valeh etdi. Xidmət istilik dolu, ambiance unuudlmaz. Tez-tez gəlməyə davam edəcəyəm."</div>
+          <div class="review-author">
+            <div class="review-name">Rauf S.</div>
+            <div class="review-source">Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-nav" id="carouselNav"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="section-inner">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="section-eyebrow">Visual Stories</div>
+        <h2 class="section-title">Atmosfer</h2>
+      </div>
+      <a href="https://www.instagram.com/jasettcoffee/" target="_blank" style="display:flex;align-items:center;gap:8px;color:var(--accent-gold);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(201,151,74,0.4);padding-bottom:4px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @jasettcoffee
+      </a>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:280px;"><img src="images/general.png" alt="Espresso"/><div class="gallery-overlay"><span class="gallery-label">Espresso & Latte</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:200px;"><img src="images/dessert.png" alt="Şirniyyat"/><div class="gallery-overlay"><span class="gallery-label">Şirniyyatlar</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:340px;"><img src="images/interyer.png" alt="Interyer"/><div class="gallery-overlay"><span class="gallery-label">Interyer</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:220px;"><img src="images/chocolate.png" alt="Sıcak çikolata"/><div class="gallery-overlay"><span class="gallery-label">Sıcak Çikolata</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:300px;"><img src="images/bar.png" alt="Bar"/><div class="gallery-overlay"><span class="gallery-label">Bar</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:240px;"><img src="images/cocktail.png" alt="Kokteyl"/><div class="gallery-overlay"><span class="gallery-label">Kokteyllər</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:260px;"><img src="images/customer.png" alt="Müştəri"/><div class="gallery-overlay"><span class="gallery-label">Atmosfer</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:200px;"><img src="images/interyer2.png" alt="Interyer"/><div class="gallery-overlay"><span class="gallery-label">Mekan</span></div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="height:320px;"><img src="images/show.png" alt="Jasett Coffee"/><div class="gallery-overlay"><span class="gallery-label">Jasett Coffee</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- FIND US -->
+<section id="findus" class="section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Location</div>
+      <h2 class="section-title">Bizi<br>Tapın</h2>
+    </div>
+    <div class="findus-grid">
+      <div class="reveal">
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Ünvan</div>
+              <div class="contact-value">Bulvar street 67a, Sumqayit 5000</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Telefon</div>
+              <div class="contact-value"><a href="tel:+994103110818" onclick="trackPhone()">010 311 08 18</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">İş Saatları</div>
+              <div class="contact-value">07:00 – 00:00 · Hər gün</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value"><a href="https://www.instagram.com/jasettcoffee/" target="_blank" onclick="trackInstagram()">@jasettcoffee</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value"><a href="https://wa.me/994103110818?text=Salam%20Jasett%20Coffee!" target="_blank">Əlaqə yaz</a></div>
+            </div>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps?q=Jasett+Coffee,+Bulvar+street+67a,+Sumqayit+5000" target="_blank" class="directions-btn" onclick="trackDirections()" style="margin-top:32px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions
+        </a>
+      </div>
+      <div class="reveal">
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.3!2d49.6558!3d40.5855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4030972c4e58e315%3A0x6399db3955cd6c2f!2sJasett%20Coffee!5e0!3m2!1saz!2saz!4v1700000000000" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">JASETT</span>
+        <p class="footer-tagline">Feel the comfort in every cup ☕<br>Sumqayıtın ürəyindən, sahilin nəfəsindən.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/jasettcoffee/" target="_blank" class="social-link" onclick="trackInstagram()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.google.com/maps?q=Jasett+Coffee,+Bulvar+street+67a,+Sumqayit+5000" target="_blank" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+          <a href="https://wa.me/994103110818" target="_blank" class="social-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-links-title">Keçidlər</div>
+        <ul class="footer-links">
+          <li><a href="#hero">Ana Səhifə</a></li>
+          <li><a href="#menu">Menü</a></li>
+          <li><a href="#about">Haqqımızda</a></li>
+          <li><a href="#gallery">Qaleriya</a></li>
+          <li><a href="#findus">Əlaqə</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-links-title">Əlaqə</div>
+        <ul class="footer-links">
+          <li><a href="tel:+994103110818">010 311 08 18</a></li>
+          <li>Bulvar street 67a</li>
+          <li>Sumqayit 5000</li>
+          <li>07:00 – 00:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Jasett Coffee · Sumqayit, Azerbaijan</div>
+      <div class="footer-copy" style="color:var(--text-muted);font-size:11px;">★ 5.0 Google Rating · #1 Coffee Spot in Sumqayit</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<div class="fab">
+  <div class="fab-items">
+    <a href="tel:+994103110818" class="fab-item" onclick="trackPhone()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      Zəng et
+    </a>
+    <a href="https://www.google.com/maps?q=Jasett+Coffee,+Bulvar+street+67a,+Sumqayit+5000" target="_blank" class="fab-item" onclick="trackDirections()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Yol tap
+    </a>
+    <a href="https://www.instagram.com/jasettcoffee/" target="_blank" class="fab-item" onclick="trackInstagram()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+  </div>
+  <button class="fab-main">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+  </button>
+</div>
+
+<script>
+// ── MENU DATA ──
+const menuData = {
+  hot: [
+    {name:'Espresso',price:'3.00'},{name:'Lungo',price:'3.50'},
+    {name:'Americano S',price:'4.50'},{name:'Americano M',price:'4.90'},
+    {name:'Cortado',price:'5.20'},{name:'Flat White',price:'5.20'},
+    {name:'Cappuccino S',price:'5.50'},{name:'Cappuccino M',price:'6.50'},
+    {name:'Latte',price:'6.50',badge:'popular'},{name:'Latte Macchiato',price:'6.90'},
+    {name:'Mocha (black) S',price:'6.90'},{name:'Mocha (black) M',price:'7.90'},
+    {name:'Mocha (white) S',price:'6.90'},{name:'Mocha (white) M',price:'7.90'},
+    {name:'Raf S',price:'6.50'},{name:'Raf M',price:'7.00'},
+    {name:'Matcha Latte S',price:'7.00'},{name:'Matcha Latte M',price:'8.00'},
+    {name:'Hot Chocolate S',price:'6.50'},{name:'Hot Chocolate M',price:'7.50'},
+    {name:'Chai Tea Latte',price:'6.00'},{name:'Caramel Macchiato S',price:'5.70'},
+    {name:'Caramel Macchiato M',price:'6.70'}
+  ],
+  alt: [
+    {name:'V60',price:'7.30',badge:'popular'},{name:'Chemex',price:'6.70'},
+    {name:'Aeropress',price:'6.50'},{name:'Moka Pot',price:'6.50'},
+    {name:'Turkish',price:'5.50'},{name:'La Loma',price:'3.00'},
+    {name:'Coco Loco',price:'10.00'},{name:'Yirgacheffe',price:'5.00'}
+  ],
+  'dessert-coffee': [
+    {name:'Coffee Glacé',price:'6.70'},{name:'Italian Affogato',price:'8.50'}
+  ],
+  iced: [
+    {name:'Iced Americano',price:'5.50'},{name:'Espresso Tonic',price:'7.50'},
+    {name:'Iced Cappuccino',price:'7.00'},{name:'Iced Latte',price:'7.00'},
+    {name:'Iced Mocha (black)',price:'8.50'},{name:'Iced Raf',price:'7.50'},
+    {name:'Orange Coffee',price:'8.50'},{name:'Iced Matcha',price:'9.00',badge:'popular'},
+    {name:'Iced Mocha (white)',price:'8.50'}
+  ],
+  milkshake: [
+    {name:'Vanil',price:'7.50'},{name:'Banana',price:'7.50'},
+    {name:'Strawberry',price:'8.00'},{name:'Chocolate',price:'8.50'},
+    {name:'Pistachio',price:'8.90',badge:'popular'}
+  ],
+  cocktails: [
+    {name:'Espresso Martini',price:'14.00',badge:'popular'},{name:'White Russian',price:'13.00'},
+    {name:'Black Russian',price:'13.00'},{name:'Irish Coffee',price:'12.00'},
+    {name:'Americano XO',price:'45.00'},{name:'Frangelatte',price:'15.00'},
+    {name:'Frangeraf',price:'15.00'},{name:'Baileys Latte',price:'15.00'},
+    {name:'Tengrine Mint',price:'9.00'},{name:'Blood Orange',price:'10.00'},
+    {name:'Pineapple&Tengrine',price:'9.00'},{name:'Raspberry Passion',price:'9.00'},
+    {name:'Aloe',price:'10.00'},{name:'Orange Tonic',price:'9.00'},
+    {name:'Pink Tonic',price:'9.00'},{name:'Cherry Tonic',price:'9.00'},
+    {name:'Jasett Flow',price:'18.00',badge:'sig'},{name:'Belvedere',price:'16.00',badge:'sig'},
+    {name:'Cherrybull',price:'15.00'},{name:'Scarlet Kiss',price:'16.00',badge:'sig'},
+    {name:'Drunken Cherry',price:'6.90'},{name:'Barbiscus V60',price:'9.90',badge:'popular'}
+  ],
+  mocktail: [
+    {name:'Autumn',price:'9.00'},{name:'Winter',price:'9.00'},{name:'Art',price:'10.00'}
+  ],
+  smoothie: [
+    {name:'Cornelian Smoothie',price:'8.00'},{name:'Sea Buckthorn Smoothie',price:'8.00'},
+    {name:'Kiwi Smoothie',price:'8.00'}
+  ],
+  icetea: [
+    {name:'Mango Ice Tea',price:'8.00'},{name:'Passion Ice Tea',price:'9.00'},
+    {name:'Raspberry Ice Tea',price:'8.00'},{name:'Cherry Ice Tea',price:'9.00'},
+    {name:'Green Ice Tea',price:'9.00'}
+  ],
+  tea: [
+    {name:'Local Black Tea S',price:'2.50'},{name:'Local Black Tea M',price:'3.50'},
+    {name:'Supreme Earl Grey S',price:'3.20'},{name:'Supreme Earl Grey M',price:'3.70'},
+    {name:'Supreme Earl Grey Teapot',price:'10.00'},{name:'English Breakfast Teapot',price:'10.00'},
+    {name:'Green Tea S',price:'3.50'},{name:'Green Tea M',price:'4.00'},
+    {name:'Green Tea Teapot',price:'10.50'},{name:'Green Jasmine S',price:'3.70'},
+    {name:'Green Jasmine M',price:'4.20'},{name:'Green Jasmine Teapot',price:'11.50'},
+    {name:'Fruit Tea S',price:'4.00'},{name:'Fruit Tea M',price:'5.00'},
+    {name:'Fruit Tea Teapot',price:'13.50'},{name:'Grün Matinee',price:'12.00'},
+    {name:'Rooibosh Strawberry Cream',price:'12.00'},{name:'Cherry Tea',price:'14.00'},
+    {name:'Milk Oolong',price:'12.00'},{name:'Jasmine Pearls',price:'13.00'},
+    {name:'Tea Herbs S',price:'3.00'},{name:'Tea Herbs M',price:'3.50'}
+  ],
+  fresh: [
+    {name:'Orange',price:'7.00'},{name:'Greyfurt',price:'9.00'},
+    {name:'Pineapple',price:'10.00'},{name:'Apple',price:'7.00'},
+    {name:'Celery',price:'8.00'},{name:'Carrot',price:'6.00'}
+  ],
+  dessert: [
+    {name:'San Sebastian',price:'8.00',badge:'popular'},{name:'Malinalı San Sebastian',price:'9.00'},
+    {name:'Napoleon',price:'7.90'},{name:'Carrot Cake',price:'7.90'},
+    {name:'Brownie',price:'5.50'},{name:'Waffle',price:'7.50'},
+    {name:'Magnolia',price:'6.50'},{name:'Duzlu Cookie',price:'3.50'},
+    {name:'Karamelli Araxisli Cheesecake',price:'7.50'},{name:'Malinalı Cheesecake',price:'7.50'},
+    {name:'Portağallı Cheesecake',price:'7.50'},{name:'Şokoladlı Cheesecake',price:'8.50'},
+    {name:'Çiyələkli Cheesecake',price:'7.50'},{name:'Ananaslı Cheesecake',price:'7.90'},
+    {name:'Vişnəli Cheesecake',price:'7.50'},{name:'Vişnəli Tort',price:'6.90'},
+    {name:'Meringue Ruleti',price:'5.50'},{name:'Limonlu Rulet',price:'5.50'},
+    {name:'Limonlu Tart',price:'5.90'},{name:'Mirror Valentine',price:'8.90'},
+    {name:'Kruassan Şokoladlı',price:'5.00'},{name:'Kruassan Sadə',price:'4.00'},
+    {name:'American Brownie',price:'6.50'},{name:'American Cookie',price:'3.50'}
+  ],
+  icecream: [
+    {name:'Pistachio Ice Cream',price:'5.50'},{name:'Vanilla Ice Cream',price:'5.50'},
+    {name:'Chocolate Ice Cream',price:'5.50'},{name:'Strawberry Ice Cream',price:'5.50'},
+    {name:'Banana Ice Cream',price:'5.50'}
+  ],
+  sandwich: [
+    {name:'American Sandwich Turkey',price:'8.50'},{name:'Classic Sandwich Turkey',price:'7.90'}
+  ],
+  soft: [
+    {name:'Sirab Qazsız',price:'3.30'},{name:'Sirab Qazlı',price:'3.30'},
+    {name:'Albalı Şirəsi',price:'3.50'},{name:'Alma Şirəsi',price:'3.50'},
+    {name:'Ananas Şirəsi',price:'3.50'},{name:'Schveppes',price:'6.00'},
+    {name:'Redbull',price:'8.00'},{name:'Sarıkız',price:'2.90'}
+  ],
+  alcohol: [
+    {name:'Hennessy XO',price:'40.00'},{name:'Jameson',price:'6.00'},
+    {name:'Absolute',price:'6.00'},{name:'Frangelico',price:'6.00'},
+    {name:'Dissarona Amaretto',price:'6.00'},{name:'Baileys',price:'6.00'},
+    {name:'Kahlua',price:'6.00'},{name:'Prosecco',price:'15.00'},
+    {name:'Prosecco (750ml)',price:'65.00'}
+  ]
+};
+
+function renderMenu(){
+  Object.entries(menuData).forEach(([cat,items])=>{
+    const el=document.getElementById('items-'+cat);
+    if(!el)return;
+    el.innerHTML=items.map(i=>`
+      <div class="menu-item" data-name="${i.name.toLowerCase()}" data-price="${i.price}">
+        <span class="item-name">${i.name}${i.badge==='popular'?'<span class="item-badge badge-popular">Popular</span>':i.badge==='sig'?'<span class="item-badge badge-sig">Signature</span>':''}</span>
+        <span class="item-price">₼${parseFloat(i.price).toFixed(2)}</span>
+      </div>`).join('');
+  });
+}
+renderMenu();
+
+function switchTab(name){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+document.getElementById('menuSearch').addEventListener('input',function(){
+  const q=this.value.toLowerCase();
+  if(!q){
+    document.querySelectorAll('.menu-item').forEach(i=>i.style.display='');
+    return;
+  }
+  document.querySelectorAll('.menu-item').forEach(i=>{
+    i.style.display=(i.dataset.name.includes(q)||i.dataset.price.includes(q))?'':'none';
+  });
+  // Show all tabs when searching
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.add('active'));
+});
+
+// ── CURSOR ──
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.tab-btn,.menu-item,.feature-card,.gallery-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hide');},1600);
+  setTimeout(()=>{
+    const today=new Date().toDateString();
+    if(!localStorage.getItem('special_'+today)){
+      document.getElementById('popup').classList.add('show');
+      localStorage.setItem('special_'+today,true);
+    }
+  },2800);
+});
+function closePopup(){document.getElementById('popup').classList.remove('show');}
+document.getElementById('popup').addEventListener('click',function(e){if(e.target===this)closePopup();});
+
+// ── NAV ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>30);
+});
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── STATUS ──
+function updateStatus(){
+  const h=new Date().getHours(),m=new Date().getMinutes(),t=h*60+m;
+  const open=t>=420&&t<1440;
+  document.getElementById('statusDot').className='status-dot'+(open?'':' closed');
+  document.getElementById('statusText').textContent=open?'Open Now':'Closed';
+}
+updateStatus();setInterval(updateStatus,60000);
+
+// ── REVIEWS CAROUSEL ──
+const track=document.getElementById('reviewsTrack');
+const cards=track.querySelectorAll('.review-card');
+const nav=document.getElementById('carouselNav');
+let cur=0,total=cards.length,auto;
+const perView=()=>window.innerWidth<768?1:window.innerWidth<1024?2:3;
+function renderDots(){
+  const pages=Math.ceil(total/perView());
+  nav.innerHTML=Array.from({length:pages},(_,i)=>`<div class="carousel-dot${i===cur?' active':''}" onclick="goTo(${i})"></div>`).join('');
+}
+function goTo(i){
+  cur=Math.max(0,Math.min(i,Math.ceil(total/perView())-1));
+  const w=track.parentElement.offsetWidth;
+  const step=w/perView()+8;
+  track.style.transform=`translateX(-${cur*step}px)`;
+  renderDots();
+}
+function nextSlide(){goTo((cur+1)%Math.ceil(total/perView()));}
+function startAuto(){auto=setInterval(nextSlide,4000);}
+function stopAuto(){clearInterval(auto);}
+track.addEventListener('mouseenter',stopAuto);
+track.addEventListener('mouseleave',startAuto);
+window.addEventListener('resize',function(){renderDots();goTo(cur);});
+renderDots();goTo(0);startAuto();
+
+// ── COUNTERS ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.target,dur=1600,step=dur/target;
+      let c=0;
+      const t=setInterval(()=>{c=Math.min(c+1,target);el.textContent=c+(el.closest('.stat-item').querySelector('.stat-label').textContent==='★ Rating'?'.0':'+ ');if(c>=target)clearInterval(t);},step);
+      obs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>obs.observe(el));
+
+// ── SCROLL REVEAL ──
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// ── ANALYTICS STUBS ──
+function trackPhone(){console.log('GA: phone_call_click');}
+function trackDirections(){console.log('GA: directions_click');}
+function trackInstagram(){console.log('GA: instagram_click');}
+</script>
+</body>
+</html>
